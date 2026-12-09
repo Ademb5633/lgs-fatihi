@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LGS Fatihi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M9 4h6v3H9z M7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1 M9 12h6 M9 16h6"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z M14 3v5h5"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 5v16"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><path d="M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M8.5 14L7 21l5-3 5 3-1.500-7"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21h4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h16"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16 M9 7V4h6v3 M6 7l1 14h10l1-14"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M21 21l-5-5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></symbol>
+</svg>
+
+<div class="app">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand"><span class="logo">LF</span><b>LGS Fatihi</b></div>
+    <nav id="nav"></nav>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menüyü aç veya kapat"><svg class="i"><use href="#i-menu"/></svg></button>
+      <h1 id="pageTitle">Ana Sayfa</h1>
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="globalSearch" type="search" placeholder="Soru bankasında ara"></label>
+      <button class="icon-btn" id="bellBtn" aria-label="Bildirimler"><svg class="i"><use href="#i-bell"/></svg></button>
+      <div class="profile"><span class="avatar" id="avatar">Ö</span><span id="profName" class="hide-sm">Öğretmen</span></div>
+    </header>
+
+    <main id="content">
+
+<section data-page="home" class="stack">
+  <div class="hero"><div><h2>Hoş geldin, <span class="pname">Öğretmen</span></h2><p>LGS hazırlık içeriklerini tek yerden hazırla, kaydet ve PDF'e dönüştür.</p></div><button class="btn light" data-go="uret">Soru Üret</button></div>
+  <div class="grid g3">
+    <article class="card action" data-go="uret"><span class="ico"><svg class="i"><use href="#i-spark"/></svg></span><h3>Soru Üret</h3><p>Ders ve kazanıma göre örnek sorular oluştur.</p></article>
+    <article class="card action" data-go="deneme"><span class="ico"><svg class="i"><use href="#i-clip"/></svg></span><h3>Deneme Oluştur</h3><p>Süre ve zorluk dağılımıyla deneme hazırla.</p></article>
+    <article class="card action" data-go="pdf"><span class="ico"><svg class="i"><use href="#i-file"/></svg></span><h3>PDF Hazırla</h3><p>Soruları kapaklı bir kitapçığa dönüştür.</p></article>
+  </div>
+  <div class="grid g4" id="stats"></div>
+  <div class="card"><h3>Son çalışmalar</h3><ul class="list" id="recent"></ul></div>
+</section>
+
+<section data-page="uret" class="stack" hidden>
+  <div class="card"><h3>Soru parametreleri</h3>
+    <div class="form">
+      <div><label>Ders</label><select id="uDers"></select></div>
+      <div><label>Sınıf</label><select id="uSinif"><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option selected>8. Sınıf</option></select></div>
+      <div><label>Ünite</label><select id="uUnite"></select></div>
+      <div><label>Konu</label><select id="uKonu"></select></div>
+      <div><label>Kazanım</label><select id="uKaz"></select></div>
+      <div><label>Zorluk</label><select id="uZor"><option value="">Karışık</option><option value="kolay">Kolay</option><option value="orta">Orta</option><option value="zor">Zor</option></select></div>
+      <div><label>Soru tipi</label><select id="uTip"><option>Çoktan seçmeli (A–D)</option></select></div>
+      <div><label>Soru sayısı</label><input id="uSayi" type="number" min="1" max="10" value="3"></div>
+    </div>
+    <div class="row mt"><button class="btn" id="uGo">Soru oluştur</button><button class="btn ghost" id="uSaveAll">Tümünü kaydet</button></div>
+    <p class="note">Demo sürüm: sorular hazır örnek havuzdan gelir. Yapay zekâ sonraki aşamada eklenecek.</p>
+  </div>
+  <div id="uOut" class="stack"></div>
+</section>
+
+<section data-page="deneme" class="stack" hidden>
+  <div class="card"><h3>Deneme ayarları</h3>
+    <div class="form">
+      <div><label>Deneme adı</label><input id="dAd" value="LGS Deneme 1"></div>
+      <div><label>Soru sayısı</label><input id="dSayi" type="number" min="1" max="30" value="6"></div>
+      <div><label>Süre (dakika)</label><input id="dSure" type="number" min="5" value="40"></div>
+    </div>
+    <label class="mt">Dersler</label><div id="dDers" class="checks"></div>
+    <label class="mt">Zorluk dağılımı (toplam 100)</label>
+    <div class="form"><div><label>Kolay (%)</label><input id="dK" type="number" value="40"></div><div><label>Orta (%)</label><input id="dO" type="number" value="40"></div><div><label>Zor (%)</label><input id="dZ" type="number" value="20"></div></div>
+    <div class="row mt"><button class="btn" id="dGo">Deneme oluştur</button></div>
+  </div>
+  <div id="dOut" class="stack"></div>
+</section>
+
+<section data-page="banka" class="stack" hidden>
+  <div class="card">
+    <div class="form">
+      <div><label>Ders</label><select id="bDers"></select></div>
+      <div><label>Konu</label><select id="bKonu"></select></div>
+      <div><label>Ara</label><input id="bAra" type="search" placeholder="Soru metninde ara"></div>
+    </div>
+    <div class="row mt"><button class="btn" id="bPdf">Seçilenleri PDF'e aktar</button><span class="note" id="bInfo"></span></div>
+  </div>
+  <div id="bList" class="stack"></div>
+</section>
+
+<section data-page="pdf" class="stack" hidden>
+  <div class="card"><h3>PDF ayarları</h3>
+    <div class="form">
+      <div><label>Başlık</label><input id="pTitle" value="LGS Soru Kitapçığı"></div>
+      <div><label>Kapak</label><select id="pCover"><option value="mor">Mor gradient</option><option value="sade">Sade beyaz</option></select></div>
+      <div><label>Sayfa düzeni</label><select id="pCols"><option value="1">Tek sütun</option><option value="2">İki sütun</option></select></div>
+    </div>
+    <div class="checks mt"><label class="check"><input type="checkbox" id="pNum" checked> Soru numaraları</label><label class="check"><input type="checkbox" id="pKey" checked> Cevap anahtarı</label></div>
+    <p class="note" id="pInfo"></p>
+    <div class="row"><button class="btn" id="pPrev">Önizle</button><button class="btn ghost" id="pDl">PDF indir</button></div>
+  </div>
+  <div id="pOut" class="grid g3"></div>
+</section>
+
+<section data-page="gorsel" class="stack" hidden>
+  <div class="card"><h3>Grafik ve şekil oluştur</h3>
+    <div class="form">
+      <div><label>Tür</label><select id="gType"><option value="dogru">Doğru: y = ax + b</option><option value="parabol">Parabol: y = ax² + bx + c</option><option value="daire">Daire (yarıçap = a)</option><option value="dikdortgen">Dikdörtgen (a × b)</option><option value="ucgen">Üçgen (kenarlar a, b, c)</option><option value="tablo">Tablo (a satır, b sütun)</option></select></div>
+      <div><label>a</label><input id="gA" type="number" step="any" value="1"></div>
+      <div><label>b</label><input id="gB" type="number" step="any" value="0"></div>
+      <div><label>c</label><input id="gC" type="number" step="any" value="0"></div>
+    </div>
+    <div class="row mt"><button class="btn" id="gGo">Çiz</button><button class="btn ghost" id="gSvg">SVG indir</button></div>
+  </div>
+  <div class="card" id="gOut"></div>
+</section>
+
+<section data-page="mufredat" class="stack" hidden>
+  <div class="card"><div class="banner">Örnek veri: Bu liste gerçek MEB müfredatı değildir.</div>
+    <div class="form"><div><label>Ders</label><select id="mDers"></select></div><div><label>Sınıf</label><select id="mSinif"><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option selected>8. Sınıf</option></select></div></div>
+  </div>
+  <div id="mOut" class="grid g2"></div>
+  <div class="card"><h3>Kaynak bağlantıları</h3>
+    <div class="form"><div><label>Etiket</label><input id="lName"></div><div><label>Bağlantı</label><input id="lUrl" type="url" placeholder="https://"></div></div>
+    <div class="row mt"><button class="btn" id="lAdd">Bağlantı ekle</button></div>
+    <ul class="list" id="lList"></ul>
+  </div>
+</section>
+
+<section data-page="kazanim" class="stack" hidden>
+  <div class="card"><div class="banner">Örnek veri: Gerçek MEB kazanımları değildir.</div><label>Kazanım ara</label><input id="kAra" type="search" placeholder="Kazanım, konu veya ders"></div>
+  <div id="kList" class="stack"></div>
+</section>
+
+<section data-page="ayarlar" class="stack" hidden>
+  <div class="card"><h3>Görünüm</h3><label>Tema</label><select id="sTheme"><option value="light">Açık</option><option value="dark">Koyu</option></select></div>
+  <div class="card"><h3>Profil</h3><div class="form"><div><label>Ad</label><input id="sName"></div></div></div>
+  <div class="card"><h3>Platform</h3><div class="form"><div><label>Varsayılan soru sayısı</label><input id="sSayi" type="number" min="1" max="10" value="3"></div></div>
+    <div class="row mt"><button class="btn" id="sSave">Ayarları kaydet</button><button class="btn danger" id="sReset">Demo verilerini sıfırla</button></div></div>
+</section>
+
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/navigation.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
